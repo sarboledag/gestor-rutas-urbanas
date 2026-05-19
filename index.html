@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestor de Rutas Urbanas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🚇 Gestor de Rutas de Transporte Urbano</h1>
+    <p class="subtitle">Visualización de grafos con algoritmo de Dijkstra</p>
+  </header>
+
+  <main>
+    <section class="panel-controls">
+
+      <div class="card">
+        <h2>Red de Transporte</h2>
+        <div class="estaciones-lista" id="lista-estaciones"></div>
+      </div>
+
+      <div class="card">
+        <h2>Agregar Estación</h2>
+        <input type="text" id="nueva-estacion" placeholder="Nombre de la estación" />
+        <button onclick="agregarEstacion()">+ Agregar</button>
+      </div>
+
+      <div class="card">
+        <h2>Agregar Conexión</h2>
+        <select id="conn-origen"></select>
+        <select id="conn-destino"></select>
+        <input type="number" id="conn-distancia"   placeholder="Distancia (km)"     min="1" />
+        <input type="number" id="conn-tiempo"      placeholder="Tiempo (hrs)"        min="1" />
+        <input type="number" id="conn-transbordos" placeholder="Transbordos"         min="0" />
+        <label><input type="checkbox" id="conn-bidireccional" checked /> Bidireccional</label>
+        <button onclick="agregarConexion()">+ Conectar</button>
+      </div>
+
+      <div class="card">
+        <h2>Calcular Ruta Óptima</h2>
+        <select id="ruta-origen"></select>
+        <select id="ruta-destino"></select>
+
+        <p class="label-criterio">Optimizar por:</p>
+        <div class="criterios">
+          <button id="btn-distancia"   class="btn-criterio active" onclick="setCriterio('distancia')">📏 Distancia</button>
+          <button id="btn-tiempo"      class="btn-criterio"        onclick="setCriterio('tiempo')">⏱️ Tiempo</button>
+          <button id="btn-transbordos" class="btn-criterio"        onclick="setCriterio('transbordos')">🔄 Transbordos</button>
+        </div>
+
+        <button class="btn-primary" onclick="calcularRuta()">🔍 Calcular</button>
+      </div>
+
+      <div class="card resultado" id="resultado" style="display:none">
+        <h2>Resultado</h2>
+        <div id="resultado-contenido"></div>
+      </div>
+
+    </section>
+
+    <section class="panel-grafo">
+      <canvas id="grafo-canvas"></canvas>
+      <p class="hint">Arrastra los nodos para reorganizar el grafo</p>
+    </section>
+  </main>
+</div>
+
+<script src="grafo.js"></script>
+<script src="dijkstra.js"></script>
+<script src="visualizacion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
